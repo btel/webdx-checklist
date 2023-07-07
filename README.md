@@ -13,7 +13,7 @@ For CRUD operations without Automerge, see [Corkboard](https://codeberg.org/webx
 
 ## Building
 
-to create a `.xdc` file that can be attached to a group, execute:
+To create a `.xdc` file that can be attached to a group, execute:
 
 ```sh
 ./create-xdc.sh
