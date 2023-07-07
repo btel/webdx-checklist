@@ -8,7 +8,7 @@ For CRUD operations without Automerge, see [Corkboard](https://github.com/webxdc
 
 ## Demo
 
-### Setup
+[Online-Demo](https://webxdc.codeberg.page/checklist/@master/)
 
 Copy `webxdc.js` from [Hello](https://github.com/webxdc/hello) into this folder.
 
