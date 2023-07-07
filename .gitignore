@@ -6,8 +6,6 @@ package-lock.json
 **/__*/*
 .static
 *.xdc
-webxdc.js
-create-xdc.sh
 
 # LOCAL
 .env*

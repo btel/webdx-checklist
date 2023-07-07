@@ -10,9 +10,17 @@ For CRUD operations without Automerge, see [Corkboard](https://github.com/webxdc
 
 [Online-Demo](https://webxdc.codeberg.page/checklist/@master/)
 
-Copy `webxdc.js` from [Hello](https://github.com/webxdc/hello) into this folder.
 
-### Run
+## Building
+
+to create a `.xdc` file that can be attached to a group, execute:
+
+```sh
+./create-xdc.sh
+```
+
+
+## Run
 
 It's possible to simply open `index.html` in your web browser, but the collaborative aspect is better accessed over a server.
 
