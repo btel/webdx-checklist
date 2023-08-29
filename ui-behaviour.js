@@ -138,6 +138,17 @@ const mod = {
 		}));
 	},
 
+	ControlSaveTitle () {
+		const titleText = document.getElementById('AppHeading').innerText;
+
+		webxdc.sendUpdate({
+			payload: { changes: [] },
+			document: titleText,
+		}, `New title: ${titleText}`);
+
+		document.getElementById('AppSaveTitleButton').style.display = 'none';
+	},
+
 	_ControlJournal (payload) {
 		info = window.webxdc.selfName + ' updated the list';
 		window.webxdc.sendUpdate({
@@ -164,6 +175,11 @@ const mod = {
 	// MESSAGE
 
 	async MessageDidArrive (inputData) {
+		const newDocumentTitle = inputData.document;
+		if (newDocumentTitle != undefined) {
+			document.getElementById('AppHeading').innerText = newDocumentTitle;
+		}
+
 		const changes = await Promise.all(inputData.payload.changes.map(toByteArray));
 		mod.ReactDocument(mod._ValueDocument = Automerge.applyChanges(mod._ValueDocument, changes)[0]);
 	},

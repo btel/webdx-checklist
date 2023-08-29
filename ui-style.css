@@ -8,6 +8,13 @@ body {
 	font-family: Helvetica, Arial, sans-serif;
 }
 
+.AppHeading {
+	display: inline-block;
+	/* So it's easier to select the element if someone decides to set
+	an empty title. */
+	padding-right: 0.5rem;
+}
+
 #AppList {
 	padding: 2px;
 }
