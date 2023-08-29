@@ -1,28 +1,28 @@
 const toDataURI = async function(inputData) {
-  return new Promise(function (res, rej) {
-    Object.assign(new FileReader(), {
-      onload (e) {
-        return res(e.target.result);
-      }
-    }).readAsDataURL(new Blob([inputData]));
-  });
+	return new Promise(function (res, rej) {
+		Object.assign(new FileReader(), {
+			onload (e) {
+				return res(e.target.result);
+			}
+		}).readAsDataURL(new Blob([inputData]));
+	});
 };
 
 const toByteArray = async function(inputData) {
-  return new Promise(function (res, rej) {
-    const xhr = Object.assign(new XMLHttpRequest(), {
-      responseType: 'arraybuffer',
-      onload () {
-        if (xhr.status !== 200) {
-          return rej(new Error('problem!'));
-        }
+	return new Promise(function (res, rej) {
+		const xhr = Object.assign(new XMLHttpRequest(), {
+			responseType: 'arraybuffer',
+			onload () {
+				if (xhr.status !== 200) {
+					return rej(new Error('problem!'));
+				}
 
-        res(new Uint8Array(xhr.response))
-      },
-    });
-    xhr.open('GET', inputData);
-    xhr.send();
-  });
+				res(new Uint8Array(xhr.response))
+			},
+		});
+		xhr.open('GET', inputData);
+		xhr.send();
+	});
 };
 
 const Automerge = (typeof window === 'undefined' ? {} : window).Automerge || {
@@ -105,10 +105,10 @@ const mod = {
 
 		mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
 			if (!doc.items) {
-		  	doc.items = [];
-		  }
+				doc.items = [];
+			}
 
-		  doc.items.unshift({
+			doc.items.unshift({
 				guid: created.toString(36),
 				text: inputData,
 				done: false,
@@ -141,8 +141,8 @@ const mod = {
 	_ControlJournal (payload) {
 		info = window.webxdc.selfName + ' updated the list';
 		window.webxdc.sendUpdate({
-	    payload,
-	    info,
+			payload,
+			info,
 		}, info);
 	},
 
@@ -174,14 +174,14 @@ const mod = {
 		const list = document.querySelector('#AppList');
 		list.innerHTML = '';
 		doc.items && doc.items.forEach((item, index) => {
-		  const element = document.createElement('li')
-		  element.id = item.guid;
-		  element.innerHTML = `<input class="AppListItemToggle" type="checkbox" onclick="AppBehaviour.ControlToggle(${ index });" ${ item.done ? 'checked' : '' } /> <span class="AppListItemName" onclick="AppBehaviour.InterfaceEdit(${ index });">${ item.text }</span>`;
-		  element.classList.add('AppListItem');
-		  if (item.done) {
-			  element.classList.add('AppListItemDone');
-		  }
-		  list.appendChild(element);
+			const element = document.createElement('li')
+			element.id = item.guid;
+			element.innerHTML = `<input class="AppListItemToggle" type="checkbox" onclick="AppBehaviour.ControlToggle(${ index });" ${ item.done ? 'checked' : '' } /> <span class="AppListItemName" onclick="AppBehaviour.InterfaceEdit(${ index });">${ item.text }</span>`;
+			element.classList.add('AppListItem');
+			if (item.done) {
+				element.classList.add('AppListItemDone');
+			}
+			list.appendChild(element);
 		})
 	},
 
