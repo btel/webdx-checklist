@@ -25,6 +25,15 @@ const toByteArray = async function(inputData) {
 	});
 };
 
+const getSummaryText = function(checklistItems) {
+	if (!checklistItems) {
+		return undefined;
+	}
+	const numDoneItems = checklistItems.filter(item => item.done).length;
+	const numTotalItems = checklistItems.length;
+	return `${numDoneItems} / ${numTotalItems} done`;
+}
+
 const Automerge = (typeof window === 'undefined' ? {} : window).Automerge || {
 	init () {
 		return {};
@@ -60,6 +69,7 @@ const mod = {
 
 	_ValueDocument: Automerge.init(),
 	_ValueJournaledChanges: [],
+	_LastKnownSummary: undefined,
 
 	// INTERFACE
 
@@ -154,6 +164,7 @@ const mod = {
 		window.webxdc.sendUpdate({
 			payload,
 			info,
+			summary: getSummaryText(this._ValueDocument.items),
 		}, info);
 	},
 
@@ -185,6 +196,24 @@ const mod = {
 			const changes = await Promise.all(inputData.payload.changes.map(toByteArray));
 			mod.ReactDocument(mod._ValueDocument = Automerge.applyChanges(mod._ValueDocument, changes)[0]);
 		}
+
+		if (inputData.summary != undefined) {
+			this._LastKnownSummary = inputData.summary;
+		}
+		const correctSummaryText = getSummaryText(this._ValueDocument.items);
+		if (this._LastKnownSummary !== correctSummaryText) {
+			// "Why not just only send `summary` when we do an update to the doc
+			// ourselves?" Because it might so happen that two peers added an item at
+			// the same time, so each one would increment their counter by just one,
+			// when the correct count would increase by two.
+			//
+			// "On the other hand, why not only update `summary` here?" It for
+			// efficiency, so we don't have to `sendUpdate` twice in a row.
+			webxdc.sendUpdate({
+				payload: { changes: [] },
+				summary: correctSummaryText,
+			}, `New summary: ${correctSummaryText}`);
+		}
 	},
 
 	// REACT
@@ -213,7 +242,7 @@ const mod = {
 	},
 
 	SetupListener () {
-		window.webxdc.setUpdateListener(mod.MessageDidArrive);
+		window.webxdc.setUpdateListener((...args) => mod.MessageDidArrive(...args));
 	},
 
 	// LIFECYCLE
