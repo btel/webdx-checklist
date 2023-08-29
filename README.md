@@ -22,15 +22,13 @@ To create a `.xdc` file that can be attached to a group, execute:
 
 ## Run
 
-It's possible to simply open `index.html` in your web browser, but the collaborative aspect is better accessed over a server.
-
-If your computer has php installed, you can try:
-
+To test the app in your browser run:
 ```
-php -S localhost:3000
+npm install
+npm start
 ```
 
-1. Open [http://localhost:3000](http://localhost:3000) in your web browser
+1. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) in your web browser
 2. Click 'Add Peer' to open as many peers as you like
 3. Type a message and press 'Send' to see the update in each peer. (For Safari you might need to check the setting under Develop > Disable Local File Restrictions.)
 
