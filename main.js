@@ -1,3 +1,6 @@
+import * as Automerge from "automerge";
+import "OLSKThrottle";
+
 const toDataURI = async function(inputData) {
 	return new Promise(function (res, rej) {
 		Object.assign(new FileReader(), {
@@ -33,17 +36,6 @@ const getSummaryText = function(checklistItems) {
 	const numTotalItems = checklistItems.length;
 	return `${numDoneItems} / ${numTotalItems} done`;
 }
-
-const Automerge = (typeof window === 'undefined' ? {} : window).Automerge || {
-	init () {
-		return {};
-	},
-	change (doc, callback) {
-		callback(doc);
-		return Object.assign({}, doc);
-	},
-	getLastLocalChange () {},
-};
 
 const mod = {
 
@@ -160,7 +152,7 @@ const mod = {
 	},
 
 	_ControlJournal (payload) {
-		info = window.webxdc.selfName + ' updated the list';
+		const info = window.webxdc.selfName + ' updated the list';
 		window.webxdc.sendUpdate({
 			payload,
 			info,
@@ -264,4 +256,8 @@ if (typeof module !== 'undefined') {
 	module.exports = mod;
 }
 
-AppBehaviour = mod;
+window.AppBehaviour = mod;
+
+window.onload = () => {
+	AppBehaviour.LifecyclePageDidLoad();
+}

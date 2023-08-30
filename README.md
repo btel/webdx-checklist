@@ -10,25 +10,39 @@ For CRUD operations without Automerge, see [Corkboard](https://codeberg.org/webx
 
 [Online-Demo](https://webxdc.codeberg.page/checklist/@pages/)
 
+## Developing
 
-## Building
+### Installing Dependencies
 
-To create a `.xdc` file that can be attached to a group, execute:
+After cloning this repo, install dependecies:
 
-```sh
-./create-xdc.sh
-```
-
-
-## Run
-
-To test the app in your browser run:
 ```
 npm install
-npm start
 ```
 
-1. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) in your web browser
-2. Click 'Add Peer' to open as many peers as you like
-3. Type a message and press 'Send' to see the update in each peer. (For Safari you might need to check the setting under Develop > Disable Local File Restrictions.)
+### Testing the app in the browser
 
+To test your work in your browser (with hot reloading!) while developing:
+
+```
+npm run dev-mini
+# Alternatively to test in a more advanced WebXDC emulator:
+npm run dev
+```
+
+### Building
+
+To package the WebXDC file:
+
+```
+npm run build
+```
+
+To package the WebXDC with developer tools inside to debug in Delta Chat, set the `NODE_ENV`
+environment variable to "debug":
+
+```
+NODE_ENV=debug npm run build
+```
+
+The resulting optimized `.xdc` file is saved in `dist-xdc/` folder.

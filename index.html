@@ -1,36 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>webxdc-checklist</title>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<meta name="viewport" content="width=device-width">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="main.css" />
 
 	<script src="webxdc.js"></script>
-	<script type="application/javascript" src="node_modules/automerge/dist/automerge.js"></script>
-	<script type="application/javascript" src="__external/OLSKThrottle.js"></script>
-	<script src="ui-behaviour.js"></script>
-	<link rel="stylesheet" type="text/css" href="ui-style.css" />
 </head>
 
 <body>
 
-<div>
-	<!-- `contenteditable="plaintext-only"` would be more suitable IMO,
-		but is not well supported yet. -->
-	<h1 id="AppHeading" class="AppHeading" contenteditable="true" oninput="AppSaveTitleButton.style.display = ''">webxdc-checklist</h1>
-	<button id="AppSaveTitleButton" style="display: none;" onclick="AppBehaviour.ControlSaveTitle()" type="button">Save</button>
-</div>
+	<div>
+		<!-- `contenteditable="plaintext-only"` would be more suitable IMO,
+			but is not well supported yet. -->
+		<h1 id="AppHeading" class="AppHeading" contenteditable="true" oninput="AppSaveTitleButton.style.display = ''">webxdc-checklist</h1>
+		<button id="AppSaveTitleButton" style="display: none;" onclick="AppBehaviour.ControlSaveTitle()" type="button">Save</button>
+	</div>
 
-<form class="AppCreate AppListItemForm">
-	<input id="AppCreateField" class="AppListItemField" type="text" placeholder="Description" autofocus required />
-	<input class="AppCreateButton AppListItemButton" type="submit" onclick="AppBehaviour.ControlCreate(window.AppCreateField.value); return false;" value="Create" />
-</form>
+	<form class="AppCreate AppListItemForm">
+		<input id="AppCreateField" class="AppListItemField" type="text" placeholder="Description" autofocus required />
+		<input class="AppCreateButton AppListItemButton" type="submit" onclick="AppBehaviour.ControlCreate(window.AppCreateField.value); return false;" value="Create" />
+	</form>
 
-<ul id="AppList"></ul>
+	<ul id="AppList"></ul>
 
-<script>
-AppBehaviour.LifecyclePageDidLoad();
-</script>
-
+	<script type="module" src="main.js"></script>
 </body>
 </html>

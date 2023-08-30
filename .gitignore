@@ -9,3 +9,7 @@ package-lock.json
 # LOCAL
 .env*
 !.env-sample
+
+dist
+dist-xdc
+*~
