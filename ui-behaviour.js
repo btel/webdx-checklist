@@ -201,7 +201,13 @@ const mod = {
 			this._LastKnownSummary = inputData.summary;
 		}
 		const correctSummaryText = getSummaryText(this._ValueDocument.items);
-		if (this._LastKnownSummary !== correctSummaryText) {
+		if (
+			// Update the summary then and only then when the state gets updated, for
+			// extra protection against peers updating `summary` in an infinite loop.
+			stateDidChange
+
+			&& this._LastKnownSummary !== correctSummaryText
+		) {
 			// "Why not just only send `summary` when we do an update to the doc
 			// ourselves?" Because it might so happen that two peers added an item at
 			// the same time, so each one would increment their counter by just one,
