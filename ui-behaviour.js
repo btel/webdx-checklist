@@ -180,8 +180,11 @@ const mod = {
 			document.getElementById('AppHeading').innerText = newDocumentTitle;
 		}
 
-		const changes = await Promise.all(inputData.payload.changes.map(toByteArray));
-		mod.ReactDocument(mod._ValueDocument = Automerge.applyChanges(mod._ValueDocument, changes)[0]);
+		const stateDidChange = inputData.payload.changes?.length > 0;
+		if (stateDidChange) {
+			const changes = await Promise.all(inputData.payload.changes.map(toByteArray));
+			mod.ReactDocument(mod._ValueDocument = Automerge.applyChanges(mod._ValueDocument, changes)[0]);
+		}
 	},
 
 	// REACT
