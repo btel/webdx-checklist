@@ -15,6 +15,7 @@ esac
 
 rm "$PACKAGE_NAME.xdc" 2> /dev/null
 zip -9 --recurse-paths "$PACKAGE_NAME.xdc" --exclude LICENSE README.md webxdc.js webxdc.d.ts "./*.sh" "./*.xdc" "./node_modules/*" -- *
+zip -9 --recurse-paths "$PACKAGE_NAME.xdc" node_modules/automerge/dist/automerge.js
 
 echo "success, archive contents:"
 unzip -l "$PACKAGE_NAME.xdc"
