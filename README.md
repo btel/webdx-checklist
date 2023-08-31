@@ -8,7 +8,7 @@ For CRUD operations without Automerge, see [Corkboard](https://codeberg.org/webx
 
 ## Demo
 
-[Online-Demo](https://webxdc.codeberg.page/checklist/@master/)
+[Online-Demo](https://webxdc.codeberg.page/checklist/@pages/)
 
 
 ## Building
