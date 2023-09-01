@@ -178,10 +178,16 @@ const mod = {
 	// MESSAGE
 
 	async MessageDidArrive (inputData) {
+		// Sync part:
 		const newDocumentTitle = inputData.document;
 		if (newDocumentTitle != undefined) {
 			document.getElementById('AppHeading').innerText = newDocumentTitle;
 		}
+		if (inputData.summary != undefined) {
+			this._LastKnownSummary = inputData.summary;
+		}
+
+		// Async part:
 
 		const stateDidChange = inputData.payload.changes?.length > 0;
 		if (stateDidChange) {
@@ -189,9 +195,6 @@ const mod = {
 			mod.ReactDocument(mod._ValueDocument = Automerge.applyChanges(mod._ValueDocument, changes)[0]);
 		}
 
-		if (inputData.summary != undefined) {
-			this._LastKnownSummary = inputData.summary;
-		}
 		const correctSummaryText = getSummaryText(this._ValueDocument.items);
 		if (
 			// Update the summary then and only then when the state gets updated, for
