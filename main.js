@@ -1,5 +1,6 @@
 import * as Automerge from "automerge";
-import "OLSKThrottle";
+import throttle from "just-throttle"
+// import "OLSKThrottle";
 
 const toDataURI = async function(inputData) {
 	return new Promise(function (res, rej) {
@@ -192,30 +193,49 @@ const mod = {
 		const stateDidChange = inputData.payload.changes?.length > 0;
 		if (stateDidChange) {
 			const changes = await Promise.all(inputData.payload.changes.map(toByteArray));
-			mod.ReactDocument(mod._ValueDocument = Automerge.applyChanges(mod._ValueDocument, changes)[0]);
+			mod._ValueDocument = Automerge.applyChanges(mod._ValueDocument, changes)[0];
+			this._ThrottledUpdateUi();
 		}
 
-		const correctSummaryText = getSummaryText(this._ValueDocument.items);
 		if (
 			// Update the summary then and only then when the state gets updated, for
 			// extra protection against peers updating `summary` in an infinite loop.
 			stateDidChange
-
-			&& this._LastKnownSummary !== correctSummaryText
 		) {
-			// "Why not just only send `summary` when we do an update to the doc
-			// ourselves?" Because it might so happen that two peers added an item at
-			// the same time, so each one would increment their counter by just one,
-			// when the correct count would increase by two.
-			//
-			// "On the other hand, why not only update `summary` here?" It for
-			// efficiency, so we don't have to `sendUpdate` twice in a row.
-			webxdc.sendUpdate({
-				payload: { changes: [] },
-				summary: correctSummaryText,
-			}, `New summary: ${correctSummaryText}`);
+			this._ThrottledMaybeUpdateSummary();
 		}
 	},
+
+	// The main purpose of throttle is the case when the app has just been opened
+	// and the update listener gets invoked for all the stored updates.
+	// Why not just execute it on `update.serial === update.max_serial`?
+	// Because the update handler function is async, and a previous update could
+	// finish getting handled than the last one.
+	//
+	// TODO flush on page close (see https://docs.webxdc.org/spec.html#discouraged-practises)?
+	// Though the 300ms delay is good enough.
+	_ThrottledMaybeUpdateSummary: throttle(function() {
+		const correctSummaryText = getSummaryText(this._ValueDocument.items);
+		if (this._LastKnownSummary === correctSummaryText) {
+			return;
+		}
+
+		// "Why not just only send `summary` when we do an update to the doc
+		// ourselves?" Because it might so happen that two peers added an item at
+		// the same time, so each one would increment their counter by just one,
+		// when the correct count would increase by two.
+		//
+		// "On the other hand, why not only update `summary` here?" It for
+		// efficiency, so we don't have to `sendUpdate` twice in a row.
+		webxdc.sendUpdate({
+			payload: { changes: [] },
+			summary: correctSummaryText,
+		}, `New summary: ${correctSummaryText}`);
+	}, 300, { leading: false, trailing: true }),
+
+	_ThrottledUpdateUi: throttle(function() {
+		mod.ReactDocument(mod._ValueDocument);
+	}, 0, { leading: false, trailing: true }),
 
 	// REACT
 
