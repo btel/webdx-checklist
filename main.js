@@ -152,6 +152,17 @@ const mod = {
 		document.getElementById('AppSaveTitleButton').style.display = 'none';
 	},
 
+	ControlExport () {
+		webxdc.sendToChat({
+			// Markdown-style
+			text:
+				document.getElementById('AppHeading').innerText + '\n\n' +
+				this._ValueDocument.items.map(item => {
+					return `- [${item.done ? 'x' : ' '}] ${item.text}`;
+				}).join('\n'),
+		});
+	},
+
 	_ControlJournal (payload) {
 		const info = window.webxdc.selfName + ' updated the list';
 		window.webxdc.sendUpdate({

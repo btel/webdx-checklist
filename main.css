@@ -72,3 +72,8 @@ input.AppListItemToggle {
 	background: black;
 	background: lightgray;
 }
+
+#AppExportButton {
+	margin-top: 2rem;
+	float: right;
+}
