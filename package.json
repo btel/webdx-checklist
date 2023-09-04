@@ -12,6 +12,7 @@
     "OLSKThrottle": "github:olsk/OLSKThrottle"
   },
   "devDependencies": {
+    "@vitejs/plugin-legacy": "^4.1.1",
     "concurrently": "^8.1.0",
     "eruda": "^3.0.0",
     "toml": "^3.0.0",
