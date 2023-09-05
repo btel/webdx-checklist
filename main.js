@@ -1,6 +1,5 @@
 import * as Automerge from "automerge";
 import throttle from "just-throttle"
-// import "OLSKThrottle";
 
 const toDataURI = async function(inputData) {
 	return new Promise(function (res, rej) {
@@ -179,7 +178,7 @@ const mod = {
 		
 		mod._ValueJournaledChanges.push(await toDataURI(Automerge.getLastLocalChange(inputData)));
 
-		// throttle
+		// TODO perf: throttle `sendUpdate`, batch updates
 			// journal
 			mod._ControlJournal({
 				changes: mod._ValueJournaledChanges,
