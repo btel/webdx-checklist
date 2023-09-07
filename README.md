@@ -14,7 +14,7 @@ For CRUD operations without Automerge, see [Corkboard](https://codeberg.org/webx
 
 ### Installing Dependencies
 
-After cloning this repo, install dependecies:
+After cloning this repo, install dependencies:
 
 ```
 npm install
