@@ -70,6 +70,10 @@ input.AppListItemToggle {
 }
 
 #AppExportButton {
-	margin-top: 2rem;
-	float: right;
+	border: 0;
+	background: transparent;
+	margin-top: 1rem;
+	color: #b3e3ff;
+	float: left;
+	font-size: 12px;
 }
