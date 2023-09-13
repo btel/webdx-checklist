@@ -67,6 +67,7 @@ const mod = {
 
 	InterfaceEdit (index) {
 		const item = mod._ValueDocument.items[index];
+		const oldText = item.text;
 
 		const name = document.querySelector('#' + item.guid + ' .AppListItemName');
 		name.remove();
@@ -76,21 +77,23 @@ const mod = {
 		form.classList.add('AppListItemForm');
 		form.id = item.guid + '-form'
 		form.innerHTML = `
-		<input class="AppListItemUpdateField AppListItemField" type="text" value="${ item.text }" autofocus />
+		<input class="AppListItemUpdateField AppListItemField" type="text" value="${ oldText }" autofocus />
 		<input class="AppListItemUpdateButton AppListItemButton" type="submit" value="Update" />`;
 		form.onsubmit = function () {
 			event.preventDefault();
 
-			const response = document.querySelector(`#${ item.guid }-form .AppListItemUpdateField`).value;
+			const newText = document.querySelector(`#${ item.guid }-form .AppListItemUpdateField`).value.trim();
 			form.remove();
 
-			if (!response.trim().length) {
+			if (!newText.length) {
 				return mod.ControlDelete(index);
 			}
 
 			window[item.guid].appendChild(name);
 
-			mod.ControlUpdate(index, response);
+			if (newText !== oldText) {
+			    mod.ControlUpdate(index, newText);
+			}
 		};
 
 		window[item.guid].appendChild(form);
