@@ -66,6 +66,10 @@ const mod = {
 	// INTERFACE
 
 	InterfaceEdit (index) {
+		if (document.getElementsByClassName('AppUpdate').length > 0) {
+			return
+		}
+
 		const item = mod._ValueDocument.items[index];
 		const oldText = item.text;
 
