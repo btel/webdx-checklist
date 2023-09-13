@@ -150,6 +150,17 @@ const mod = {
 		}));
 	},
 
+	ControlOpenMenu () {
+		document.getElementById('MenuItems').classList.remove("hidden")
+		document.getElementById('MenuBg').classList.remove("hidden")
+		document.getElementById('MenuBg').onclick = AppBehaviour.ControlCloseMenu
+	},
+
+	ControlCloseMenu() {
+		document.getElementById('MenuBg').classList.add("hidden")
+		document.getElementById('MenuItems').classList.add("hidden")
+	},
+
 	ControlSaveTitle () {
 		const titleText = document.getElementById('AppHeading').innerText
 			.replaceAll("\n", " ")
@@ -165,6 +176,7 @@ const mod = {
 	},
 
 	ControlExport () {
+		AppBehaviour.ControlCloseMenu()
 		webxdc.sendToChat({
 			// Markdown-style
 			text:

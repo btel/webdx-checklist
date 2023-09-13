@@ -13,6 +13,9 @@
 	<div>
 		<!-- `contenteditable="plaintext-only"` would be more suitable IMO,
 			but is not well supported yet. -->
+		<div id="MainMenu" onclick="AppBehaviour.ControlOpenMenu()">⋮<div id="MenuItems" class="hidden">
+			<button onclick="AppBehaviour.ControlExport(); event.stopPropagation()">Export as text</button>
+		</div></div>
 		<h1 id="AppHeading" class="AppHeading" contenteditable="true" oninput="AppSaveTitleButton.style.display = ''">Checklist</h1>
 		<button id="AppSaveTitleButton" style="display: none;" onclick="AppBehaviour.ControlSaveTitle()" type="button">Save</button>
 	</div>
@@ -24,11 +27,7 @@
 
 	<ul id="AppList"></ul>
 
-	<button
-		id="AppExportButton"
-		type="button"
-		onclick="AppBehaviour.ControlExport()"
-	>Export</button>
+	<div id="MenuBg" class="hidden"></div>
 
 	<script type="module" src="main.js"></script>
 </body>
