@@ -151,7 +151,10 @@ const mod = {
 	},
 
 	ControlSaveTitle () {
-		const titleText = document.getElementById('AppHeading').innerText;
+		const titleText = document.getElementById('AppHeading').innerText
+			.replaceAll("\n", " ")
+			.replaceAll("\r", "")
+		document.getElementById('AppHeading').innerText = titleText
 
 		webxdc.sendUpdate({
 			payload: { changes: [] },
