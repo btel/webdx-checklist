@@ -161,7 +161,15 @@ const mod = {
 		document.getElementById('MenuItems').classList.add("hidden")
 	},
 
+	ControlEditTitle () {
+		AppBehaviour.ControlCloseMenu()
+		document.getElementById('AppHeading').contentEditable = true;
+		document.getElementById('AppHeading').focus();
+		AppSaveTitleButton.style.display = ''
+	},
+
 	ControlSaveTitle () {
+		document.getElementById('AppHeading').contentEditable = false;
 		const titleText = document.getElementById('AppHeading').innerText
 			.replaceAll("\n", " ")
 			.replaceAll("\r", "")
