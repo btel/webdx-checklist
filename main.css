@@ -69,6 +69,11 @@ input.AppListItemToggle {
 	background: lightgray;
 }
 
+.AppListClearButton {
+    border-right: none;
+    border-radius: 0 !important;
+}
+
 #AppExportButton {
 	border: 0;
 	background: transparent;
