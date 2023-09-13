@@ -82,7 +82,7 @@ const mod = {
 		form.id = item.guid + '-form'
 		form.innerHTML = `
 		<input class="AppListItemUpdateField AppListItemField" type="text" value="${ oldText }" autofocus />
-		<input class="AppListClearButton AppListItemButton" type="button" value="X" onclick="document.querySelector('.AppListItemUpdateField').value = ''" />
+		<input class="AppListClearButton AppListItemButton" type="button" value="X" onclick="AppBehaviour.ControlDelete(${ index })" />
 		<input class="AppListItemUpdateButton AppListItemButton" type="submit" value="Update" />`;
 		form.onsubmit = function () {
 			event.preventDefault();
