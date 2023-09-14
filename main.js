@@ -114,7 +114,7 @@ const mod = {
 		form.classList.add('AppListItemForm');
 		form.id = item.guid + '-form'
 		form.innerHTML = `
-		<input class="AppListItemUpdateField AppListItemField" type="text" value="${ oldText }" autofocus />
+		<input class="AppListItemUpdateField AppListItemField" type="text" maxlength="200" value="${ oldText }" autofocus />
 		<input class="AppListItemUpdateButton AppListItemButton" type="submit" value="OK" />
 		<button class="AppListClearButton AppListItemButton" onclick="AppBehaviour.ControlDelete(${ index })" /><svg
 			viewBox="0 -4 32 32" width="20" height="20" fill="white" stroke="white" stroke-width="1">
