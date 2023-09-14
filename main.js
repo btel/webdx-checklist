@@ -116,7 +116,10 @@ const mod = {
 		form.innerHTML = `
 		<input class="AppListItemUpdateField AppListItemField" type="text" value="${ oldText }" autofocus />
 		<input class="AppListItemUpdateButton AppListItemButton" type="submit" value="OK" />
-		<input class="AppListClearButton AppListItemButton" type="button" value="🗑️" onclick="AppBehaviour.ControlDelete(${ index })" />`;
+		<button class="AppListClearButton AppListItemButton" onclick="AppBehaviour.ControlDelete(${ index })" /><svg
+			viewBox="0 -4 32 32" width="20" height="20" fill="white" stroke="white" stroke-width="1">
+				<path d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 4V6H15V4H9Z"></path>
+		</svg></button>`;
 		form.onsubmit = function () {
 			event.preventDefault();
 
