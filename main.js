@@ -37,6 +37,38 @@ const getSummaryText = function(checklistItems) {
 	return `${numDoneItems} / ${numTotalItems} done`;
 }
 
+/**
+ * Extract items from text.
+ * It is tolerable to non-perfect Markdown formatting.
+ * @param {string} string
+ * @returns {Array<{ text: string, done: boolean }>}
+ * @example
+ * parseItems(`
+ *   - [ ] Task 1
+ *
+ *   - [x] Task 2
+ *   Task 3
+ *   - [X] Task 4
+ *   [x] Task 5
+ * `)
+ */
+const parseItems = function(string) {
+	return string
+		.split('\n')
+		.map(s => s.trim())
+		.filter(s => s.length > 0)
+		.map(s => {
+			const match = s.match(/^\s*(?:[-\*]\s{0,2})?\[[x ]\]?\s*/i);
+			if (!match) {
+				return { text: s, done: false };
+			}
+			const isDonePart = match[0];
+			const done = isDonePart.includes('x') || isDonePart.includes('X');
+			// Yep, the remaining part could be empty in theory.
+			return { text: s.substring(isDonePart.length), done };
+		});
+}
+
 const mod = {
 
 	OLSKControllerRoutes () {
@@ -183,15 +215,54 @@ const mod = {
 		document.getElementById('AppSaveTitleButton').style.display = 'none';
 	},
 
+	async ControlImport () {
+		AppBehaviour.ControlCloseMenu();
+
+		const files = await webxdc.importFiles({
+			extensions: ['.txt', '.md'],
+			mimeTypes: ['text/plain', 'text/markdown'],
+			multiple: true,
+		});
+
+		const now = Date.now();
+		let newItemInd = 0;
+		const items = (await Promise.all(
+			files.map(async (f) => {
+				const bareItems = parseItems(await f.text());
+				return bareItems.map((item) => ({
+					...item,
+					guid: now.toString(36) + newItemInd++,
+					created: now,
+					creator: window.webxdc.selfAddr,
+				}));
+			})
+		)).flat();
+
+		mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
+			if (!doc.items) {
+				doc.items = [];
+			}
+
+			doc.items.unshift(...items);
+		}));
+	},
+
 	ControlExport () {
 		AppBehaviour.ControlCloseMenu()
+
+		const title = document.getElementById('AppHeading').innerText;
+		// Markdown-style
+		const itemsText = (this._ValueDocument.items || []).map(item => {
+			return `- [${item.done ? 'x' : ' '}] ${item.text}`;
+		}).join('\n');
+
 		webxdc.sendToChat({
-			// Markdown-style
-			text:
-				document.getElementById('AppHeading').innerText + '\n\n' +
-				(this._ValueDocument.items || []).map(item => {
-					return `- [${item.done ? 'x' : ' '}] ${item.text}`;
-				}).join('\n'),
+			// Yes, both text and a file
+			text: title + "\n\n" + itemsText,
+			file: {
+				name: 'checklist.txt',
+				plainText: itemsText,
+			}
 		});
 	},
 
