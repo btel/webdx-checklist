@@ -66,7 +66,8 @@ const mod = {
 	// INTERFACE
 
 	InterfaceEdit (index) {
-		if (document.getElementsByClassName('AppUpdate').length > 0) {
+		const editAlreadyOpen = document.getElementsByClassName('AppUpdate').length > 0
+		if (editAlreadyOpen) {
 			return
 		}
 
