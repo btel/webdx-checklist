@@ -55,6 +55,7 @@ window.webxdc = (() => {
         payload: update.payload,
         summary: update.summary,
         info: update.info,
+        document: update.document,
         serial: serial,
       };
       updates.push(_update);
@@ -220,11 +221,12 @@ window.alterXdcApp = () => {
   title.innerText = window.webxdc.selfAddr;
 
   if (window.webxdc.selfName === "device0") {
-    var div = document.createElement("div");
-    div.innerHTML =
+    var root = document.createElement("section");
+    root.innerHTML =
       '<div id="webxdc-panel" style="' +
       styleControlPanel +
       '">' +
+      '<header style="margin-bottom: 0.5em; font-size:12px;">webxdc dev tools</header>' +
       '<a href="javascript:window.addXdcPeer();" style="' +
       styleMenuLink +
       '">Add Peer</a>' +
@@ -233,15 +235,16 @@ window.alterXdcApp = () => {
       '"> | </span>' +
       '<a id="webxdc-panel-clear" href="javascript:window.clearXdcStorage();" style="' +
       styleMenuLink +
-      '">Clear Storage</a>' +
+      '">Reset</a>' +
       "<div>";
-    var controlPanel = div.firstChild;
+    var controlPanel = root.firstChild;
 
     function loadIcon(name) {
       var tester = new Image();
       tester.onload = () => {
-        div.innerHTML = '<img src="' + name + '" style="' + styleAppIcon + '">';
-        controlPanel.insertBefore(div.firstChild, controlPanel.firstChild);
+        root.innerHTML =
+          '<img src="' + name + '" style="' + styleAppIcon + '">';
+        controlPanel.insertBefore(root.firstChild, controlPanel.childNodes[1]);
       };
       tester.src = name;
     }
