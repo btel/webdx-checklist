@@ -6,6 +6,7 @@
 
 body {
 	font-family: Helvetica, Arial, sans-serif;
+	font-size: 18px;
 }
 
 #MainMenu {
@@ -75,6 +76,7 @@ body {
 input.AppListItemToggle {
 	width: 1rem;
 	height: 1rem;
+	margin-right: 6px;
 }
 
 .AppListItemName {
@@ -88,6 +90,7 @@ input.AppListItemToggle {
 
 .AppListItemForm {
 	display: flex;
+	padding-left: 6px;
 }
 
 .AppListItemField, .AppListItemButton {
