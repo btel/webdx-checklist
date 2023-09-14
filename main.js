@@ -107,7 +107,8 @@ const mod = {
 	// CONTROL
 
 	ControlCreate (inputData) {
-		if (!inputData.trim().length) {
+		const newText = inputData.trim()
+		if (!newText.length) {
 			return;
 		}
 
@@ -120,7 +121,7 @@ const mod = {
 
 			doc.items.unshift({
 				guid: created.toString(36),
-				text: inputData,
+				text: newText,
 				done: false,
 				created,
 				creator: window.webxdc.selfAddr,
