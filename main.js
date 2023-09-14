@@ -1,6 +1,25 @@
 import * as Automerge from "automerge";
 import throttle from "just-throttle"
 
+// a quick and safer way to create an HTMLElement objects
+function h(tag, attributes, ...children) {
+  const element = document.createElement(tag);
+  if (attributes) {
+    Object.entries(attributes).forEach((entry) => {
+      element.setAttribute(entry[0], entry[1]);
+    });
+  }
+  element.append(...children);
+  return element;
+}
+
+// convert raw HTML string to an HTMLElement, WARNING: don't use with user input
+function fromHTML(html) {
+  const element = document.createElement('div');
+  element.innerHTML = html;
+  return element.firstChild
+}
+
 const toDataURI = async function(inputData) {
 	return new Promise(function (res, rej) {
 		Object.assign(new FileReader(), {
@@ -109,17 +128,19 @@ const mod = {
 		const name = document.querySelector('#' + item.guid + ' .AppListItemName');
 		name.remove();
 
-		const form = document.createElement('form');
-		form.classList.add('AppUpdate');
-		form.classList.add('AppListItemForm');
-		form.id = item.guid + '-form'
-		form.innerHTML = `
-		<input class="AppListItemUpdateField AppListItemField" type="text" maxlength="200" value="${ oldText }" autofocus />
-		<input class="AppListItemUpdateButton AppListItemButton" type="submit" value="OK" />
-		<button class="AppListClearButton AppListItemButton" onclick="AppBehaviour.ControlDelete(${ index })" /><svg
-			viewBox="0 -4 32 32" width="20" height="20" fill="white" stroke="white" stroke-width="1">
-				<path d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 4V6H15V4H9Z"></path>
-		</svg></button>`;
+    const deleteIcon = fromHTML(
+      `<svg viewBox="0 -4 32 32" width="20" height="20" fill="white" stroke="white" stroke-width="1">
+				<path d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 4V6H15V4H9Z"></path> </svg>`
+    );
+
+		const form = h(
+      'form', {id: item.guid + '-form', class: 'AppUpdate AppListItemForm'},
+      h('input', {class: 'AppListItemUpdateField AppListItemField', type: 'text', maxlength: 200, value: oldText, autofocus: ''}),
+      h('input', {class: 'AppListItemUpdateButton AppListItemButton', type: 'submit', value: 'OK'}),
+      h('button', {class: 'AppListClearButton AppListItemButton', onclick: `AppBehaviour.ControlDelete(${ index })`},
+        deleteIcon
+       ),
+    );
 		form.onsubmit = function () {
 			event.preventDefault();
 
@@ -360,13 +381,13 @@ const mod = {
 		const list = document.querySelector('#AppList');
 		list.innerHTML = '';
 		doc.items && doc.items.forEach((item, index) => {
-			const element = document.createElement('li')
-			element.id = item.guid;
-			element.innerHTML = `<input class="AppListItemToggle" type="checkbox" onclick="AppBehaviour.ControlToggle(${ index });" ${ item.done ? 'checked' : '' } /> <span class="AppListItemName" onclick="AppBehaviour.InterfaceEdit(${ index });">${ item.text }</span>`;
-			element.classList.add('AppListItem');
-			if (item.done) {
-				element.classList.add('AppListItemDone');
-			}
+      const checkboxAttrs = {class: 'AppListItemToggle', type: 'checkbox', onclick: `AppBehaviour.ControlToggle(${ index });`};
+      if (item.done) checkboxAttrs['checked'] = "";
+			const element = h(
+        'li', {id: item.guid, class: 'AppListItem' + (item.done? ' AppListItemDone' : '')},
+        h('input', checkboxAttrs),
+        h('span', {class: 'AppListItemName', onclick: `AppBehaviour.InterfaceEdit(${ index });`}, item.text),
+      );
 			list.appendChild(element);
 		})
 	},
