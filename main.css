@@ -70,8 +70,9 @@ input.AppListItemToggle {
 }
 
 .AppListClearButton {
-    border-right: none;
-    border-radius: 0 !important;
+    border: 0;
+    background: transparent;
+    padding: 0 16px;
 }
 
 #AppExportButton {
