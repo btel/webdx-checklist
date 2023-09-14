@@ -120,15 +120,6 @@ input.AppListItemToggle {
     padding: 0 16px;
 }
 
-#AppExportButton {
-	border: 0;
-	background: transparent;
-	margin-top: 1rem;
-	color: #b3e3ff;
-	float: left;
-	font-size: 12px;
-}
-
 .hidden {
 	display: none !important;
 }
