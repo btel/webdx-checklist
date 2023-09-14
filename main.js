@@ -156,7 +156,7 @@ const mod = {
 			// Markdown-style
 			text:
 				document.getElementById('AppHeading').innerText + '\n\n' +
-				this._ValueDocument.items.map(item => {
+				(this._ValueDocument.items || []).map(item => {
 					return `- [${item.done ? 'x' : ' '}] ${item.text}`;
 				}).join('\n'),
 		});
