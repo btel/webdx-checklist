@@ -1,7 +1,7 @@
 import * as Automerge from "automerge";
 import throttle from "just-throttle"
 
-// a quick and safer way to create an HTMLElement objects
+// a quick and safer way to create an HTMLElement object
 function h(tag, attributes, ...children) {
   const element = document.createElement(tag);
   if (attributes) {
@@ -13,7 +13,7 @@ function h(tag, attributes, ...children) {
   return element;
 }
 
-// convert raw HTML string to an HTMLElement, WARNING: don't use with user input
+// convert raw HTML string to an HTMLElement object, WARNING: don't use with user input
 function fromHTML(html) {
   const element = document.createElement('div');
   element.innerHTML = html;
