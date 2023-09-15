@@ -46,3 +46,10 @@ NODE_ENV=debug npm run build
 ```
 
 The resulting optimized `.xdc` file is saved in `dist-xdc/` folder.
+
+### Releasing
+
+1. Follow [Building](#building)
+2. Go to <https://codeberg.org/webxdc/checklist/releases/new>
+3. Upload the `.xdc` file from `dist-xdc/`. Make sure that the name of the file is the same as in the previous releases.<!-- This is so that the latest release download link always works, and never starts pointing to a non-existent file.-->
+4. Fill and submit the form.
