@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import * as toml from "toml";
 
 const manifest = toml.parse(readFileSync("./public/manifest.toml", "utf-8"));
-let name = manifest.name || "app";
+let name = manifest.name?.toLowerCase() || "app";
 
 function eruda(debug = undefined) {
   const erudaSrc = readFileSync("./node_modules/eruda/eruda.js", "utf-8");
