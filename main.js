@@ -48,7 +48,7 @@ const toByteArray = async function(inputData) {
 };
 
 const getSummaryText = function(checklistItems) {
-  if (!checklistItems) {
+  if (checklistItems.length <= 0) {
     return undefined;
   }
   const numDoneItems = checklistItems.filter(item => item.done).length;
@@ -88,6 +88,38 @@ const parseItems = function(string) {
     });
 }
 
+const initDocument = function () {
+  /**
+   * Magic! Jk, it's a result of running
+   *
+   * ```javascript
+   * const doc = Automerge.change(Automerge.init(), function(doc) {
+   *   doc.items = [];
+   * });
+   * const change = Automerge.getLastLocalChange(doc);
+   * ```
+   *
+   * If you don't trust it, you can run the code above and replace the below
+   * with the result.
+   *
+   * The reason we need this is because We cannot just do
+   * `Automerge.change(doc, d => d.items = [])` on each peer because it would
+   * create a different change (Uint8Array) every time,
+   * so doc histories would diverge between peers (and between app launches).
+   * Also we cannot just `if (!doc.items) doc.items = []` on each peer
+   * because they could override each other's changes this way if they
+   * do this at the same time.
+   * This trick is described here: https://automerge.org/docs/cookbook/modeling-data/#setting-up-an-initial-document-structure
+   */
+  const _initDocChange = new Uint8Array([
+    133, 111, 74, 131, 158, 180, 12, 193, 1, 52, 0, 16, 29, 97, 134, 193, 213,
+    87, 75, 205, 178, 53, 144, 176, 175, 249, 113, 246, 1, 1, 140, 155, 145,
+    168, 6, 0, 0, 5, 21, 7, 52, 1, 66, 2, 86, 2, 112, 2, 127, 5, 105, 116, 101,
+    109, 115, 1, 127, 2, 127, 0, 127, 0,
+  ]);
+  return Automerge.applyChanges(Automerge.init(), [_initDocChange])[0];
+}
+
 const mod = {
 
   OLSKControllerRoutes () {
@@ -110,7 +142,7 @@ const mod = {
 
   // VALUE
 
-  _ValueDocument: Automerge.init(),
+  _ValueDocument: initDocument(),
   _ValueJournaledChanges: [],
   _LastKnownSummary: undefined,
 
@@ -172,10 +204,6 @@ const mod = {
     const created = Date.now();
 
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
-      if (!doc.items) {
-        doc.items = [];
-      }
-
       doc.items.unshift({
         guid: created.toString(36),
         text: newText,
@@ -263,10 +291,6 @@ const mod = {
     )).flat();
 
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
-      if (!doc.items) {
-        doc.items = [];
-      }
-
       doc.items.unshift(...items);
     }));
   },
@@ -276,7 +300,7 @@ const mod = {
 
     const title = document.getElementById('AppHeading').innerText;
     // Markdown-style
-    const itemsText = (this._ValueDocument.items || []).map(item => {
+    const itemsText = this._ValueDocument.items.map(item => {
       return `- [${item.done ? 'x' : ' '}] ${item.text}`;
     }).join('\n');
 
@@ -380,7 +404,7 @@ const mod = {
   async ReactDocument (doc) {
     const list = document.querySelector('#AppList');
     list.innerHTML = '';
-    doc.items && doc.items.forEach((item, index) => {
+    doc.items.forEach((item, index) => {
       const checkboxAttrs = {class: 'AppListItemToggle', type: 'checkbox', onclick: `AppBehaviour.ControlToggle(${ index });`};
       if (item.done) checkboxAttrs['checked'] = "";
       const element = h(
