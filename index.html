@@ -1,34 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<link rel="stylesheet" href="main.css" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="main.css" />
 
-	<script src="webxdc.js"></script>
+  <script src="webxdc.js"></script>
 </head>
 
 <body>
 
-	<div>
-		<div id="MainMenu" onclick="AppBehaviour.ControlOpenMenu()">⋮<div id="MenuItems" class="hidden">
-			<button onclick="AppBehaviour.ControlEditTitle(); event.stopPropagation()">Edit title</button>
-			<button onclick="AppBehaviour.ControlImport(); event.stopPropagation()">Import file</button>
-			<button onclick="AppBehaviour.ControlExport(); event.stopPropagation()">Export file</button>
-		</div></div>
-		<h1 id="AppHeading" class="AppHeading">Checklist</h1>
-		<button id="AppSaveTitleButton" style="display: none;" onclick="AppBehaviour.ControlSaveTitle()" type="button">Save</button>
-	</div>
+  <div>
+    <div id="MainMenu" onclick="AppBehaviour.ControlOpenMenu()">⋮<div id="MenuItems" class="hidden">
+      <button onclick="AppBehaviour.ControlEditTitle(); event.stopPropagation()">Edit title</button>
+      <button onclick="AppBehaviour.ControlImport(); event.stopPropagation()">Import file</button>
+      <button onclick="AppBehaviour.ControlExport(); event.stopPropagation()">Export file</button>
+    </div></div>
+    <h1 id="AppHeading" class="AppHeading">Checklist</h1>
+    <button id="AppSaveTitleButton" style="display: none;" onclick="AppBehaviour.ControlSaveTitle()" type="button">Save</button>
+  </div>
 
-	<form class="AppCreate AppListItemForm">
-		<input id="AppCreateField" class="AppListItemField" type="text" placeholder="Item title" maxlength="200" autofocus required />
-		<input class="AppCreateButton AppListItemButton" type="submit" onclick="AppBehaviour.ControlCreate(window.AppCreateField.value); return false;" value="Add Item" />
-	</form>
+  <form class="AppCreate AppListItemForm">
+    <input id="AppCreateField" class="AppListItemField" type="text" placeholder="Item title" maxlength="200" autofocus required />
+    <input class="AppCreateButton AppListItemButton" type="submit" onclick="AppBehaviour.ControlCreate(window.AppCreateField.value); return false;" value="Add Item" />
+  </form>
 
-	<ul id="AppList"></ul>
+  <ul id="AppList"></ul>
 
-	<div id="MenuBg" class="hidden"></div>
+  <div id="MenuBg" class="hidden"></div>
 
-	<script type="module" src="main.js"></script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
