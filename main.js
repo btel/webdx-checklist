@@ -216,21 +216,23 @@ const mod = {
     window.AppCreateField.value = '';
   },
 
-  ControlToggle (index) {
+  ControlToggle(index) {
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
-      doc.items[index].done = !doc.items[index].done;
-        if (doc.items[index].done) {
-            const clone = {
-                guid: doc.items[index].guid,
-                text: doc.items[index].text,
-                done: true,
-                created: doc.items[index].created,
-                creator: doc.items[index].creator,
-            }
-            doc.items.push(clone);
-            console.log(clone, doc.items.length);
-            doc.items.splice(index, 1);
-        }
+      const item = doc.items[index];
+      item.done = !item.done;
+      const clone = {
+        guid: item.guid,
+        text: item.text,
+        done: item.done,
+        created: item.created,
+        creator: item.creator,
+      }
+      doc.items.splice(index, 1);
+      if (item.done) {
+        doc.items.push(clone);
+      } else {
+        doc.items.unshift(clone);
+      }
     }));
   },
 
