@@ -219,6 +219,18 @@ const mod = {
   ControlToggle (index) {
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
       doc.items[index].done = !doc.items[index].done;
+        if (doc.items[index].done) {
+            const clone = {
+                guid: doc.items[index].guid,
+                text: doc.items[index].text,
+                done: true,
+                created: doc.items[index].created,
+                creator: doc.items[index].creator,
+            }
+            doc.items.push(clone);
+            console.log(clone, doc.items.length);
+            doc.items.splice(index, 1);
+        }
     }));
   },
 
@@ -312,6 +324,17 @@ const mod = {
         plainText: itemsText,
       }
     });
+  },
+
+  ControlCleanup() {
+      AppBehaviour.ControlCloseMenu()
+      mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
+          for (let index = doc.items.length - 1; index >= 0; index--){
+                if (doc.items[index].done){
+                    doc.items.splice(index, 1);
+                }
+          }
+      }));
   },
 
   _ControlJournal (payload) {
