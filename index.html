@@ -10,20 +10,23 @@
 
 <body>
 
-  <div>
-    <div id="MainMenu" onclick="AppBehaviour.ControlOpenMenu()">⋮<div id="MenuItems" class="hidden">
-      <button onclick="AppBehaviour.ControlEditTitle(); event.stopPropagation()">Edit title</button>
-      <button onclick="AppBehaviour.ControlImport(); event.stopPropagation()">Import file</button>
-      <button onclick="AppBehaviour.ControlExport(); event.stopPropagation()">Export file</button>
-      <button onclick="AppBehaviour.ControlCleanup(); event.stopPropagation()">Cleanup completed</button>
-    </div></div>
-    <h1 id="AppHeading" class="AppHeading">Checklist</h1>
+  <div class="header">
+    <div id="MainMenu" onclick="AppBehaviour.ControlOpenMenu()">
+      <div class="menu-icon">☰</div>
+      <div id="MenuItems" class="hidden">
+        <button onclick="AppBehaviour.ControlEditTitle(); event.stopPropagation()">Edit title</button>
+        <button onclick="AppBehaviour.ControlImport(); event.stopPropagation()">Import file</button>
+        <button onclick="AppBehaviour.ControlExport(); event.stopPropagation()">Export file</button>
+        <button onclick="AppBehaviour.ControlCleanup(); event.stopPropagation()">Cleanup completed</button>
+      </div>
+    </div>
+    <h1 id="AppHeading" class="AppHeading">✏️  Checklist</h1>
     <button id="AppSaveTitleButton" style="display: none;" onclick="AppBehaviour.ControlSaveTitle()" type="button">Save</button>
   </div>
 
   <form class="AppCreate AppListItemForm">
-    <input id="AppCreateField" class="AppListItemField" type="text" placeholder="Item title" maxlength="200" autofocus required />
-    <input class="AppCreateButton AppListItemButton" type="submit" onclick="AppBehaviour.ControlCreate(window.AppCreateField.value); return false;" value="Add Item" />
+    <input id="AppCreateField" class="AppListItemField" type="text" placeholder="" maxlength="200" autofocus required />
+    <input class="AppCreateButton AppListItemButton" type="submit" onclick="AppBehaviour.ControlCreate(window.AppCreateField.value); return false;" value="Add item" />
   </form>
 
   <ul id="AppList"></ul>

@@ -1,20 +1,41 @@
 :root {
+  --grey-01: #f8f9fa;
+  --grey-02: #e9ecef;
+  --grey-03: #dee2e6;
+  --grey-04: #ced4da;
+  --grey-05: #adb5bd;
+  --grey-06: #495057;
+  --grey-07: #343a40;
+  --grey-08: #212529;
+
   --AppPadding: 7px;
-  color: white;
-  background: #1399ff;
+
+  --system-ui: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --background-color: white;
+  --text-color: var(--grey-08);
+
+  --input-text-background-color: var(--grey-02);
+  --input-text-height: 2.5em;
 }
 
 body {
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 18px;
+  font-family: var(--system-ui);
+  background: var(--background-color);
+  color: var(--text-color);
+  padding: 1em;
 }
 
 #MainMenu {
   display: inline-block;
-  color: #fff;
+  color: var(--grey-05);
   font-size: 28px;
   font-weight: normal;
-  padding: 0 7px;
+}
+
+.menu-icon {
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
 #MenuItems {
@@ -53,12 +74,15 @@ body {
 }
 
 .AppHeading {
-  display: inline-block;
+  display: block;
   /* So it's easier to select the element if someone decides to set
   an empty title. */
-  padding-right: 0.5rem;
-  font-size: 30px;
+  padding: 0 0.5em;
   font-weight: normal;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #AppList {
@@ -67,20 +91,20 @@ body {
 
 .AppListItem {
   list-style: none;
-
   display: flex;
   align-items: center;
-  margin-bottom: 4px;
+  padding: .5em 0;
+  border-bottom: 1px solid var(--grey-02);
 }
 
 input.AppListItemToggle {
-  width: 1rem;
-  height: 1rem;
   margin-right: 6px;
+  margin-left: 0;
 }
 
 .AppListItemName {
   padding: 0.375rem;
+  width: 100%;
 }
 
 .AppListItemDone .AppListItemName {
@@ -90,23 +114,41 @@ input.AppListItemToggle {
 
 .AppListItemForm {
   display: flex;
-  padding-left: 6px;
+  width: 100%;
+  height: var(--input-text-height);
 }
 
 .AppListItemField, .AppListItemButton {
-  padding: var(--AppPadding);
+  padding: var(--AppPadding) 10px;
   border: 1px solid black;
   border-radius: var(--AppPadding);
-
+  background: var(--input-text-background-color);
   margin: 0;
 }
 
-#AppCreateField, .AppCreateButton {
-  font-size: 12px;
+.header {
+  display: flex;
+  padding-bottom: 1em;
+}
+
+.AppCreate > input {
+  border: none;
+}
+
+#AppCreateField {
+  width: 100%;
+}
+
+#AppCreateField:focus {
+  background: var(--grey-01);
+  outline: solid 1px var(--grey-05);
+}
+
+#AppCreateField:focus + .AppCreateButton {
+  outline: solid 1px var(--grey-05);
 }
 
 .AppListItemField {
-  border-right: none;
   border-radius: var(--AppPadding) 0 0 var(--AppPadding);
 }
 
