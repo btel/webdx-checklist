@@ -289,8 +289,6 @@ const mod = {
       payload: { changes: [] },
       document: titleText,
     }, `New title: ${titleText}`);
-
-    document.getElementById('AppSaveTitleButton').style.display = 'none';
   },
 
   async ControlImport () {

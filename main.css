@@ -93,14 +93,13 @@ body {
 }
 
 .AppHeading {
-  display: block;
+  display: flex;
   /* So it's easier to select the element if someone decides to set
   an empty title. */
-  margin: 0 0.5em;
+  margin: 0.1em 0 0 0.5em;
   font-weight: normal;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 1.5em;
+  align-items: center;
 }
 
 #AppList {
@@ -140,6 +139,7 @@ input.AppListItemToggle {
 .header {
   display: flex;
   padding-bottom: 1em;
+  align-items: start;
 }
 
 .AppCreate > input {
