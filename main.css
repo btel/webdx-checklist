@@ -1,4 +1,5 @@
 :root {
+  /* Colors */
   --grey-01: #f8f9fa;
   --grey-02: #e9ecef;
   --grey-03: #dee2e6;
@@ -8,14 +9,26 @@
   --grey-07: #343a40;
   --grey-08: #212529;
 
-  --AppPadding: 7px;
-
+  /* Global styling */
   --system-ui: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --AppPadding: 7px;
   --background-color: white;
   --text-color: var(--grey-08);
 
+  /* Menu */
+  --menu-background-color: var(--grey-01);
+  --menu-main-color: var(--grey-05);
+
+  /* Text input */
   --input-text-background-color: var(--grey-02);
   --input-text-height: 2.5em;
+
+  /* List */
+  --item-separator-color: var(--grey-02);
+
+  /* Create / edit task input */
+  --create-field-outline: var(--grey-05);
+  --create-field-background: var(--grey-01);
 }
 
 body {
@@ -27,7 +40,7 @@ body {
 
 #MainMenu {
   display: inline-block;
-  color: var(--grey-05);
+  color: var(--menu-main-color);
   font-size: 28px;
   font-weight: normal;
 }
@@ -36,15 +49,17 @@ body {
   display: flex;
   align-items: center;
   height: 100%;
+  cursor: pointer;
 }
 
 #MenuItems {
   position: absolute;
   min-width: 160px;
-  background-color: #f9f9f9;
+  background-color: var(--menu-background-color);
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   padding: 12px 16px;
   z-index: 3;
+  border-radius: var(--AppPadding); 
 }
 
 #MenuItems button {
@@ -94,7 +109,7 @@ body {
   display: flex;
   align-items: center;
   padding: .5em 0;
-  border-bottom: 1px solid var(--grey-02);
+  border-bottom: 1px solid var(--item-separator-color);
 }
 
 input.AppListItemToggle {
@@ -118,13 +133,6 @@ input.AppListItemToggle {
   height: var(--input-text-height);
 }
 
-.AppListItemField, .AppListItemButton {
-  padding: var(--AppPadding) 10px;
-  border: 1px solid black;
-  border-radius: var(--AppPadding);
-  background: var(--input-text-background-color);
-  margin: 0;
-}
 
 .header {
   display: flex;
@@ -135,33 +143,55 @@ input.AppListItemToggle {
   border: none;
 }
 
-#AppCreateField {
-  width: 100%;
-}
-
-#AppCreateField:focus {
-  background: var(--grey-01);
-  outline: solid 1px var(--grey-05);
-}
-
-#AppCreateField:focus + .AppCreateButton {
-  outline: solid 1px var(--grey-05);
+.AppListItemField, .AppListItemButton {
+  padding: var(--AppPadding) 10px;
+  border: 0;
+  border-radius: var(--AppPadding);
+  background: var(--input-text-background-color);
+  margin: 0;
 }
 
 .AppListItemField {
+  width: 100%;
   border-radius: var(--AppPadding) 0 0 var(--AppPadding);
+}
+
+.AppListItemField:focus {
+  background: var(--create-field-background);
+  outline: solid 1px var(--create-field-outline);
+}
+
+.AppListItemField:focus + .AppCreateButton {
+  outline: solid 1px var(--create-field-outline);
 }
 
 .AppListItemButton {
   border-radius: 0 var(--AppPadding) var(--AppPadding) 0;
-  
   background: black;
   background: lightgray;
 }
 
-.AppListClearButton {
-  border: 0;
+.AppListItemUpdateButton {
+  border-radius: 0;
+}
+
+.AppListItemUpdateField {
   background: transparent;
+  font-size: 1em;
+}
+
+.AppListItemUpdateButton[type='submit'] {
+  display: none;
+}
+
+.AppListItemField:focus ~ .AppListClearButton {
+  outline: solid 1px var(--create-field-outline);
+}
+
+.AppListClearButton {
+  display: flex;
+  align-items: center;
+  border: 0;
   padding: 0 16px;
 }
 

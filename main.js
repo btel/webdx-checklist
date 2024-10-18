@@ -160,8 +160,11 @@ const mod = {
     const name = document.querySelector('#' + item.guid + ' .AppListItemName');
     name.remove();
 
+    const checkbox = document.querySelector('#' + item.guid + ' .AppListItemToggle');
+    checkbox.remove();
+
     const deleteIcon = fromHTML(
-      `<svg viewBox="0 -4 32 32" width="20" height="20" fill="white" stroke="white" stroke-width="1">
+      `<svg viewBox="0 -4 32 32" width="20" height="20" fill="currentColor">
         <path d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 4V6H15V4H9Z"></path></svg>`
     );
 
@@ -173,6 +176,7 @@ const mod = {
         deleteIcon
       ),
     );
+
     form.onsubmit = function () {
       event.preventDefault();
 
@@ -183,6 +187,7 @@ const mod = {
         return mod.ControlDelete(index);
       }
 
+      window[item.guid].appendChild(checkbox);
       window[item.guid].appendChild(name);
 
       if (newText !== oldText) {
@@ -191,6 +196,9 @@ const mod = {
     };
 
     window[item.guid].appendChild(form);
+
+    // Focus on the field after it's attached
+    form.querySelector('.AppListItemUpdateField').focus();
   },
 
   // CONTROL
