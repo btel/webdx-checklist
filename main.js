@@ -271,10 +271,17 @@ const mod = {
     AppBehaviour.ControlCloseMenu()
     document.getElementById('AppHeading').contentEditable = true;
     document.getElementById('AppHeading').focus();
+    
+    // Save when enter is pressed    
     document.getElementById('AppHeading').addEventListener('keydown', (e) => {
       if(e.keyCode == 13) {
         AppBehaviour.ControlSaveTitle();
       }
+    });
+
+    // Save when the field is not focused   
+    document.getElementById('AppHeading').addEventListener('blur', (e) => {
+      AppBehaviour.ControlSaveTitle();
     });
   },
 

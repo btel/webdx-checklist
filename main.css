@@ -25,6 +25,7 @@
 
   /* List */
   --item-separator-color: var(--grey-02);
+  --item-done-color: var(--grey-05);
 
   /* Create / edit task input */
   --create-field-outline: var(--grey-02);
@@ -126,7 +127,7 @@ input.AppListItemToggle {
 
 .AppListItemDone .AppListItemName {
   text-decoration: line-through;
-  color: #b3e3ff;
+  color: var(--item-done-color);
 }
 
 .AppListItemForm {
