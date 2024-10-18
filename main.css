@@ -20,15 +20,19 @@
   --menu-main-color: var(--grey-05);
 
   /* Text input */
-  --input-text-background-color: var(--grey-02);
+  --input-text-background-color: var(--grey-01);
   --input-text-height: 2.5em;
 
   /* List */
   --item-separator-color: var(--grey-02);
 
   /* Create / edit task input */
-  --create-field-outline: var(--grey-05);
-  --create-field-background: var(--grey-01);
+  --create-field-outline: var(--grey-02);
+  --create-field-outline-focus: var(--grey-05);
+  --create-field-background: var(--input-text-background-color);
+
+  /* Buttons */
+  --button-background: var(--grey-03);
 }
 
 body {
@@ -92,9 +96,8 @@ body {
   display: block;
   /* So it's easier to select the element if someone decides to set
   an empty title. */
-  padding: 0 0.5em;
+  margin: 0 0.5em;
   font-weight: normal;
-  margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -148,6 +151,7 @@ input.AppListItemToggle {
   border: 0;
   border-radius: var(--AppPadding);
   background: var(--input-text-background-color);
+  outline: solid 1px var(--create-field-outline);
   margin: 0;
 }
 
@@ -158,17 +162,17 @@ input.AppListItemToggle {
 
 .AppListItemField:focus {
   background: var(--create-field-background);
-  outline: solid 1px var(--create-field-outline);
+  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListItemField:focus + .AppCreateButton {
-  outline: solid 1px var(--create-field-outline);
+  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListItemButton {
   border-radius: 0 var(--AppPadding) var(--AppPadding) 0;
   background: black;
-  background: lightgray;
+  background: var(--button-background);
 }
 
 .AppListItemUpdateButton {
@@ -176,16 +180,18 @@ input.AppListItemToggle {
 }
 
 .AppListItemUpdateField {
-  background: transparent;
+  background: var(--create-field-background);
   font-size: 1em;
 }
 
+/* Hide submit button while editing */
 .AppListItemUpdateButton[type='submit'] {
   display: none;
 }
 
+/* Add outline to sibling when the input box is focused */
 .AppListItemField:focus ~ .AppListClearButton {
-  outline: solid 1px var(--create-field-outline);
+  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListClearButton {

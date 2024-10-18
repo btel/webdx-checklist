@@ -271,7 +271,11 @@ const mod = {
     AppBehaviour.ControlCloseMenu()
     document.getElementById('AppHeading').contentEditable = true;
     document.getElementById('AppHeading').focus();
-    AppSaveTitleButton.style.display = ''
+    document.getElementById('AppHeading').addEventListener('keydown', (e) => {
+      if(e.keyCode == 13) {
+        AppBehaviour.ControlSaveTitle();
+      }
+    });
   },
 
   ControlSaveTitle () {
