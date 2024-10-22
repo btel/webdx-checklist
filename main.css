@@ -8,6 +8,7 @@
   --grey-06: #495057;
   --grey-07: #343a40;
   --grey-08: #212529;
+  --red: #c1121f;
 
   /* Global styling */
   --system-ui: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -34,6 +35,7 @@
 
   /* Buttons */
   --button-background: var(--grey-03);
+  --button-destructive-color: var(--red);
 }
 
 body {
@@ -203,4 +205,8 @@ input.AppListItemToggle {
 
 .hidden {
   display: none !important;
+}
+
+#MenuItems button.button-destructive {
+  color: var(--button-destructive-color);
 }
