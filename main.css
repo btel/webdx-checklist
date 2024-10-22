@@ -118,8 +118,9 @@ body {
 }
 
 input.AppListItemToggle {
-  margin-right: 6px;
+  margin-right: 1em;
   margin-left: 0;
+  scale: 1.5;
 }
 
 .AppListItemName {
