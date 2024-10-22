@@ -98,7 +98,7 @@ body {
   display: flex;
   /* So it's easier to select the element if someone decides to set
   an empty title. */
-  margin: 0 0 0 0.8em;
+  margin: 0 0 0 0.6em;
   font-weight: normal;
   font-size: 1.7em;
   align-items: center;
