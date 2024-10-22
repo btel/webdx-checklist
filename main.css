@@ -13,11 +13,11 @@
   /* Global styling */
   --system-ui: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --AppPadding: 7px;
-  --background-color: white;
+  --background-color: var(--grey-01);
   --text-color: var(--grey-08);
 
   /* Menu */
-  --menu-background-color: var(--grey-01);
+  --menu-background-color: white;
   --menu-main-color: var(--grey-08);
 
   /* Text input */
@@ -34,8 +34,13 @@
   --create-field-background: var(--input-text-background-color);
 
   /* Buttons */
-  --button-background: var(--grey-03);
+  --button-background: var(--grey-02);
   --button-destructive-color: var(--red);
+}
+
+html {
+  height: 100vh;
+  background: var(--background-color);
 }
 
 body {
@@ -66,6 +71,21 @@ body {
   padding: 12px 16px;
   z-index: 3;
   border-radius: var(--AppPadding); 
+
+  display: none;
+  opacity: 0;
+  transition: all .3s allow-discrete;
+}
+
+#MenuItems.showing {
+  opacity: 1;
+  display: block;
+}
+
+@starting-style {
+  #MenuItems.showing {
+    opacity: 0;
+  }
 }
 
 #MenuItems button {
@@ -124,6 +144,7 @@ input.AppListItemToggle {
 .AppListItemName {
   width: 100%;
   padding-left: 1.5em;
+  transition: all 0.3s;
 }
 
 .AppListItemDone .AppListItemName {
@@ -151,7 +172,6 @@ input.AppListItemToggle {
   padding: var(--AppPadding) 10px;
   border: 0;
   border-radius: var(--AppPadding);
-  background: var(--input-text-background-color);
   outline: solid 1px var(--create-field-outline);
   margin: 0;
 }
@@ -159,21 +179,20 @@ input.AppListItemToggle {
 .AppListItemField {
   width: 100%;
   border-radius: var(--AppPadding) 0 0 var(--AppPadding);
+  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListItemField:focus {
-  background: var(--create-field-background);
-  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListItemField:focus + .AppCreateButton {
-  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListItemButton {
   border-radius: 0 var(--AppPadding) var(--AppPadding) 0;
   background: black;
   background: var(--button-background);
+  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListItemUpdateButton {
@@ -181,7 +200,6 @@ input.AppListItemToggle {
 }
 
 .AppListItemUpdateField {
-  background: var(--create-field-background);
   font-size: 1em;
 }
 
@@ -191,7 +209,7 @@ input.AppListItemToggle {
 }
 
 /* Add outline to sibling when the input box is focused */
-.AppListItemField:focus ~ .AppListClearButton {
+.AppListItemField ~ .AppListClearButton {
   outline: solid 1px var(--create-field-outline-focus);
 }
 

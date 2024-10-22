@@ -257,14 +257,14 @@ const mod = {
   },
 
   ControlOpenMenu () {
-    document.getElementById('MenuItems').classList.remove("hidden")
-    document.getElementById('MenuBg').classList.remove("hidden")
+    document.getElementById('MenuItems').classList.add("showing");
+    document.getElementById('MenuBg').classList.remove("hidden");
     document.getElementById('MenuBg').onclick = AppBehaviour.ControlCloseMenu
   },
 
   ControlCloseMenu() {
-    document.getElementById('MenuBg').classList.add("hidden")
-    document.getElementById('MenuItems').classList.add("hidden")
+    document.getElementById('MenuBg').classList.add("hidden");
+    document.getElementById('MenuItems').classList.remove("showing");
   },
 
   ControlEditTitle () {
