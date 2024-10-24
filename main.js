@@ -487,4 +487,8 @@ window.AppBehaviour = mod;
 
 window.onload = () => {
   AppBehaviour.LifecyclePageDidLoad();
+
+  // Show the body when everything has been loaded
+  // to prevent flashing of unstyled content.
+  document.body.style.visibility = "visible";
 }

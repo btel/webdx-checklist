@@ -74,7 +74,7 @@ body {
 
   display: none;
   opacity: 0;
-  transition: all .3s allow-discrete;
+  transition: opacity .3s, display .3s allow-discrete;
 }
 
 #MenuItems.showing {
@@ -144,7 +144,6 @@ input.AppListItemToggle {
 .AppListItemName {
   width: 100%;
   padding-left: 1.5em;
-  transition: all 0.3s;
 }
 
 .AppListItemDone .AppListItemName {
