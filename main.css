@@ -29,13 +29,31 @@
   --item-done-color: var(--grey-05);
 
   /* Create / edit task input */
-  --create-field-outline: var(--grey-02);
+  --create-field-outline: var(--grey-04);
   --create-field-outline-focus: var(--grey-05);
   --create-field-background: var(--input-text-background-color);
 
   /* Buttons */
-  --button-background: var(--grey-02);
+  --button-background: white;
   --button-destructive-color: var(--red);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --red: #c1121fb5;
+
+    --background-color: var(--grey-08);    
+    --text-color: var(--grey-01);
+
+    --menu-main-color: var(--grey-01);
+    --menu-background-color: var(--grey-07);
+
+    --button-background: var(--grey-08);
+    --item-separator-color: var(--grey-06);
+
+    --create-field-outline: var(--grey-06);
+    --create-field-outline-focus: var(--grey-05);
+  }
 }
 
 html {
@@ -49,6 +67,14 @@ body {
   color: var(--text-color);
   padding: 1em;
   transition: opacity .3s ease-in-out;
+}
+
+button {
+  color: var(--text-color);
+}
+
+input[type="submit"] {
+  color: var(--text-color);
 }
 
 #MainMenu {
@@ -93,16 +119,12 @@ body {
   display: block;
   border: 0;
   background: transparent;
-  color: #111;
+  color: var(--menu-main-color);
   font-size: 16px;
   padding: 10px;
   width: 100%;
   text-align: left;
   margin: 0;
-}
-
-#MenuItems button:hover {
-  background-color: #e0e0e0;
 }
 
 #MenuBg {
@@ -127,7 +149,7 @@ body {
 }
 
 #AppList {
-  padding: 2px;
+  padding: 0px;
 }
 
 .AppListItem {
@@ -175,25 +197,28 @@ input.AppListItemToggle {
   border-radius: var(--AppPadding);
   outline: solid 1px var(--create-field-outline);
   margin: 0;
+  background: var(--button-background);
+  color: var(--text-color);
 }
 
 .AppListItemField {
   width: 100%;
   border-radius: var(--AppPadding) 0 0 var(--AppPadding);
-  outline: solid 1px var(--create-field-outline-focus);
+  outline: solid 1px var(--create-field-outline);
 }
 
 .AppListItemField:focus {
+  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListItemField:focus + .AppCreateButton {
+  outline: solid 1px var(--create-field-outline-focus);
 }
 
 .AppListItemButton {
   border-radius: 0 var(--AppPadding) var(--AppPadding) 0;
-  background: black;
   background: var(--button-background);
-  outline: solid 1px var(--create-field-outline-focus);
+  outline: solid 1px var(--create-field-outline);
 }
 
 .AppListItemUpdateButton {
@@ -204,10 +229,16 @@ input.AppListItemToggle {
   font-size: 1em;
 }
 
-/* Hide submit button while editing */
-
 /* Add outline to sibling when the input box is focused */
 .AppListItemField ~ .AppListClearButton {
+  outline: solid 1px var(--create-field-outline);
+}
+
+.AppListItemField:focus ~ .AppListClearButton {
+  outline: solid 1px var(--create-field-outline-focus);
+}
+
+.AppListItemField:focus + .AppListItemUpdateButton {
   outline: solid 1px var(--create-field-outline-focus);
 }
 
@@ -215,7 +246,7 @@ input.AppListItemToggle {
   display: flex;
   align-items: center;
   border: 0;
-  padding: 0 12px;
+  color: var(--red);
 }
 
 .hidden {
