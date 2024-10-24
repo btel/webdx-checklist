@@ -48,6 +48,7 @@ body {
   background: var(--background-color);
   color: var(--text-color);
   padding: 1em;
+  transition: opacity .3s ease-in-out;
 }
 
 #MainMenu {
@@ -74,7 +75,7 @@ body {
 
   display: none;
   opacity: 0;
-  transition: opacity .3s, display .3s allow-discrete;
+  transition: opacity .2s ease-in-out, display .2s ease-in-out allow-discrete;
 }
 
 #MenuItems.showing {
@@ -122,6 +123,7 @@ body {
   font-weight: normal;
   font-size: 1.7em;
   align-items: center;
+  width: 100%;
 }
 
 #AppList {

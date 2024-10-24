@@ -490,5 +490,7 @@ window.onload = () => {
 
   // Show the body when everything has been loaded
   // to prevent flashing of unstyled content.
-  document.body.style.visibility = "visible";
+  setTimeout(() => {
+    document.body.style.opacity = 1;
+  }, 200);
 }
