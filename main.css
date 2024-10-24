@@ -205,9 +205,6 @@ input.AppListItemToggle {
 }
 
 /* Hide submit button while editing */
-.AppListItemUpdateButton[type='submit'] {
-  display: none;
-}
 
 /* Add outline to sibling when the input box is focused */
 .AppListItemField ~ .AppListClearButton {
@@ -218,7 +215,7 @@ input.AppListItemToggle {
   display: flex;
   align-items: center;
   border: 0;
-  padding: 0 16px;
+  padding: 0 12px;
 }
 
 .hidden {

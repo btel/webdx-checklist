@@ -151,7 +151,8 @@ const mod = {
   InterfaceEdit (index) {
     const editAlreadyOpen = document.getElementsByClassName('AppUpdate').length > 0
     if (editAlreadyOpen) {
-      return
+      // Submit a form that's already open if another item is clicked.
+      document.getElementsByClassName('AppUpdate')[0].requestSubmit();
     }
 
     const item = mod._ValueDocument.items[index];
@@ -164,14 +165,14 @@ const mod = {
     checkbox.remove();
 
     const deleteIcon = fromHTML(
-      `<svg viewBox="0 -4 32 32" width="20" height="20" fill="currentColor">
+      `<svg viewBox="-4 -4 32 32" width="20" height="20" fill="currentColor">
         <path d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 4V6H15V4H9Z"></path></svg>`
     );
 
     const form = h(
       'form', {id: item.guid + '-form', class: 'AppUpdate AppListItemForm'},
       h('input', {class: 'AppListItemUpdateField AppListItemField', type: 'text', maxlength: 200, value: oldText, autofocus: ''}),
-      h('input', {class: 'AppListItemUpdateButton AppListItemButton', type: 'submit', value: 'OK'}),
+      h('input', {class: 'AppListItemUpdateButton AppListItemButton', type: 'submit', value: 'Save'}),
       h('button', {class: 'AppListClearButton AppListItemButton', onclick: `AppBehaviour.ControlDelete(${ index })`},
         deleteIcon
       ),
