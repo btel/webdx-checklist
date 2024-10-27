@@ -490,10 +490,13 @@ window.onload = () => {
   }, 200);
 
   document.getElementById("AppCreateField").addEventListener('focus', () => {
-    // If a task is being edited make sure to save it.
+    // If a task is being edited at the same time, make sure to save it.
     const editAlreadyOpen = document.getElementsByClassName('AppUpdate').length > 0
     if (editAlreadyOpen) {
       document.getElementsByClassName('AppUpdate')[0].requestSubmit();
     }
   });
+
+  // Make sure to focus when opening the app
+  document.getElementById("AppCreateField").focus();
 }
