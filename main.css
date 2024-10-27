@@ -40,8 +40,6 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --red: #c1121fb5;
-
     --background-color: var(--grey-08);    
     --text-color: var(--grey-01);
 
@@ -221,8 +219,13 @@ input.AppListItemToggle {
   outline: solid 1px var(--create-field-outline);
 }
 
+.AppCreateButton {
+  width: 95px;
+}
+
 .AppListItemUpdateButton {
-  border-radius: 0;
+  border-radius: 0 var(--AppPadding) var(--AppPadding) 0;
+  width: 95px;
 }
 
 .AppListItemUpdateField {

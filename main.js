@@ -178,9 +178,6 @@ const mod = {
       h('button', {class: 'AppListItemUpdateButton AppListItemButton', type: 'submit'},
         saveIcon
       ),
-      h('button', {class: 'AppListClearButton AppListItemButton', onclick: `AppBehaviour.ControlDelete(${ index })`},
-        deleteIcon
-      ),
     );
 
     form.onsubmit = function () {
