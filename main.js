@@ -240,19 +240,6 @@ const mod = {
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
       const item = doc.items[index];
       item.done = !item.done;
-      const clone = {
-        guid: item.guid,
-        text: item.text,
-        done: item.done,
-        created: item.created,
-        creator: item.creator,
-      }
-      doc.items.splice(index, 1);
-      if (item.done) {
-        doc.items.push(clone);
-      } else {
-        doc.items.unshift(clone);
-      }
     }));
   },
 
