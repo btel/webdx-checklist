@@ -172,6 +172,8 @@ const mod = {
 
       if (newText !== oldText) {
         mod.ControlUpdate(index, newText);
+      } else {
+        mod.ControlRefresh(index, newText);
       }
     };
 
@@ -221,6 +223,10 @@ const mod = {
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
       doc.items[index].text = text;
     }));
+  },
+
+  ControlRefresh (index, text) {
+    mod._StoreRefresh(Automerge.change(mod._ValueDocument, function (doc) {}));
   },
 
   ControlDelete (index) {
@@ -357,6 +363,10 @@ const mod = {
         changes: mod._ValueJournaledChanges,
       });
       mod._ValueJournaledChanges = [];
+  },
+
+  async _StoreRefresh (inputData) {
+    mod.ReactDocument(inputData);
   },
 
   // MESSAGE
