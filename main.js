@@ -423,6 +423,12 @@ const mod = {
   // REACT
 
   async ReactDocument (doc) {
+    // Don't update the interface when it's currently being edited
+    const editAlreadyOpen = document.getElementsByClassName('AppUpdate').length > 0
+    if (editAlreadyOpen) {
+      return;
+    }
+
     const list = document.querySelector('#AppList');
     list.innerHTML = '';
     doc.items.forEach((item, index) => {
