@@ -203,6 +203,7 @@ input.AppListItemToggle {
   width: 100%;
   border-radius: var(--AppPadding) 0 0 var(--AppPadding);
   outline: solid 1px var(--create-field-outline);
+  font-size: 1em;
 }
 
 .AppListItemField:focus {
