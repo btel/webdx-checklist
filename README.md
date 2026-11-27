@@ -9,6 +9,7 @@ Fork of [webxdc/checklist](https://codeberg.org/webxdc/checklist) which is a col
 - "Save" button is removed while editing the title. Pressing return or unfocusing will automatically save it.
 - "Delete" button is removed as well to give more space to the input box and to make it harder to make destructive edits. Completed items can still be deleted through the menu and items can be deleted when the field is cleared.
 - UI won't refresh while you're in the middle of editing an item
+- Items can be reordered by dragging them around with the handle on their right
 
 Each participant can modify the list and conflicts are hopefully resolved via Automerge.
 

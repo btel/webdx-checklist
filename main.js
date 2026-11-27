@@ -59,6 +59,26 @@ const getSummaryText = function(checklistItems) {
 }
 
 /**
+ * Items sorted by their `order` field (see ControlMoveByGuid). Items without
+ * one (created before reordering existed) keep their position in the
+ * underlying list. The guid tie-break makes the sort deterministic on every
+ * peer.
+ */
+const getSortedItems = function(checklistItems) {
+  return checklistItems
+    .map((item, index) => ({ item, index }))
+    .sort(function (a, b) {
+      const aOrder = a.item.order !== undefined ? a.item.order : a.index + 1e12;
+      const bOrder = b.item.order !== undefined ? b.item.order : b.index + 1e12;
+      if (aOrder !== bOrder) {
+        return aOrder - bOrder;
+      }
+      return a.item.guid < b.item.guid ? -1 : 1;
+    })
+    .map((entry) => entry.item);
+}
+
+/**
  * Extract items from text.
  * It is tolerable to non-perfect Markdown formatting.
  * @param {string} string
@@ -132,14 +152,17 @@ const mod = {
 
   // INTERFACE
 
-  InterfaceEdit (index) {
+  InterfaceEdit (guid) {
     const editAlreadyOpen = document.getElementsByClassName('AppUpdate').length > 0
     if (editAlreadyOpen) {
       // Submit a form that's already open if another item is clicked.
       document.getElementsByClassName('AppUpdate')[0].requestSubmit();
     }
 
-    const item = mod._ValueDocument.items[index];
+    const item = mod._ValueDocument.items.find(function (i) { return i.guid === guid; });
+    if (item === undefined) {
+      return;
+    }
     const oldText = item.text;
 
     const name = document.querySelector('#' + item.guid + ' .AppListItemName');
@@ -167,16 +190,16 @@ const mod = {
       form.remove();
 
       if (!newText.length) {
-        return mod.ControlDelete(index);
+        return mod.ControlDelete(guid);
       }
 
       window[item.guid].appendChild(checkbox);
       window[item.guid].appendChild(name);
 
       if (newText !== oldText) {
-        mod.ControlUpdate(index, newText);
+        mod.ControlUpdate(guid, newText);
       } else {
-        mod.ControlRefresh(index, newText);
+        mod.ControlRefresh();
       }
     };
 
@@ -282,40 +305,50 @@ const mod = {
     const created = Date.now();
 
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
+      // New items go to the top: their order is lower than every existing one.
+      const minOrder = doc.items.reduce(function (min, item) {
+        return item.order !== undefined ? Math.min(min, item.order) : min;
+      }, 0);
       doc.items.unshift({
         guid: created.toString(36),
         text: newText,
         done: false,
         created,
         creator: window.webxdc.selfAddr,
+        order: minOrder - 1,
       })
     }));
 
     window.AppCreateField.value = '';
   },
 
-  ControlToggle(index) {
+  ControlToggle(guid) {
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
-      const item = doc.items[index];
-      item.done = !item.done;
+      const item = doc.items.find(function (i) { return i.guid === guid; });
+      if (item !== undefined) {
+        item.done = !item.done;
+      }
     }));
   },
 
-  ControlUpdate (index, text) {
+  ControlUpdate (guid, text) {
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
-      doc.items[index].text = text;
+      const item = doc.items.find(function (i) { return i.guid === guid; });
+      if (item !== undefined) {
+        item.text = text;
+      }
     }));
   },
 
   ControlMoveByGuid (guid, beforeGuid, afterGuid) {
-    const oldOrder = mod._ValueDocument.items.map(function (item) {
+    const oldOrder = getSortedItems(mod._ValueDocument.items).map(function (item) {
       return item.guid;
     });
 
     const fromIndex = oldOrder.indexOf(guid);
     if (fromIndex === -1) {
       // The item was deleted by a peer in the meantime.
-      return mod.ControlRefresh(fromIndex);
+      return mod.ControlRefresh();
     }
 
     let toIndex;
@@ -341,22 +374,34 @@ const mod = {
     if (newOrder.join('\n') === oldOrder.join('\n')) {
       // Dropped at the same position. Still refresh in case the document
       // changed while the item was being dragged.
-      return mod.ControlRefresh(fromIndex);
+      return mod.ControlRefresh();
     }
 
+    // Reindexing instead of moving the item inside the list because Automerge
+    // objects cannot be re-inserted into a list they are already part of
+    // ("Cannot create a reference to an existing document object"). Writing an
+    // `order` field on each item is a regular map-field change: it merges
+    // cleanly and keeps the item objects, and concurrent edits to them, intact.
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
-      const [item] = doc.items.splice(fromIndex, 1);
-      doc.items.splice(insertIndex, 0, item);
+      newOrder.forEach(function (itemGuid, rank) {
+        const item = doc.items.find(function (i) { return i.guid === itemGuid; });
+        if (item !== undefined) {
+          item.order = rank;
+        }
+      });
     }));
   },
 
-  ControlRefresh (index, text) {
+  ControlRefresh () {
     mod._StoreRefresh(Automerge.change(mod._ValueDocument, function (doc) {}));
   },
 
-  ControlDelete (index) {
+  ControlDelete (guid) {
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
-      doc.items.splice(index, 1);
+      const index = doc.items.findIndex(function (i) { return i.guid === guid; });
+      if (index !== -1) {
+        doc.items.splice(index, 1);
+      }
     }));
   },
 
@@ -432,7 +477,14 @@ const mod = {
     )).flat();
 
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
-      doc.items.unshift(...items);
+      const minOrder = doc.items.reduce(function (min, item) {
+        return item.order !== undefined ? Math.min(min, item.order) : min;
+      }, 0);
+      // `unshift` places `items[0]` topmost, so it also gets the lowest order.
+      // Decreasing further with `i` keeps the items of multiple files in order.
+      doc.items.unshift(...items.map(function (item, i) {
+        return { ...item, order: minOrder - items.length + i };
+      }));
     }));
   },
 
@@ -441,7 +493,7 @@ const mod = {
 
     const title = document.getElementById('AppHeading').innerText;
     // Markdown-style
-    const itemsText = this._ValueDocument.items.map(item => {
+    const itemsText = getSortedItems(this._ValueDocument.items).map(item => {
       return `- [${item.done ? 'x' : ' '}] ${item.text}`;
     }).join('\n');
 
@@ -567,13 +619,13 @@ const mod = {
 
     const list = document.querySelector('#AppList');
     list.innerHTML = '';
-    doc.items.forEach((item, index) => {
-      const checkboxAttrs = {class: 'AppListItemToggle', type: 'checkbox', onclick: `AppBehaviour.ControlToggle(${ index });`};
+    getSortedItems(doc.items).forEach((item) => {
+      const checkboxAttrs = {class: 'AppListItemToggle', type: 'checkbox', onclick: `AppBehaviour.ControlToggle('${ item.guid }');`};
       if (item.done) checkboxAttrs['checked'] = "";
       const element = h(
         'li', {id: item.guid, class: 'AppListItem' + (item.done? ' AppListItemDone' : '')},
         h('input', checkboxAttrs),
-        h('span', {class: 'AppListItemName', onclick: `AppBehaviour.InterfaceEdit(${ index });`}, item.text),
+        h('span', {class: 'AppListItemName', onclick: `AppBehaviour.InterfaceEdit('${ item.guid }');`}, item.text),
         h('span', {class: 'AppListItemDrag', onpointerdown: 'AppBehaviour.InterfaceDragStart(event);', 'aria-label': 'Drag to reorder'}, fromHTML(dragIconSvg)),
       );
       list.appendChild(element);
