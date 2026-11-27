@@ -173,6 +173,25 @@ input.AppListItemToggle {
   color: var(--item-done-color);
 }
 
+.AppListItemDrag {
+  display: flex;
+  align-items: center;
+  padding-left: 0.5em;
+  color: var(--item-done-color);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.AppListItemDragging {
+  position: relative;
+  z-index: 1;
+  background: var(--background-color);
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.25);
+  cursor: grabbing;
+}
+
 .AppListItemForm {
   display: flex;
   width: 100%;

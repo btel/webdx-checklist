@@ -20,6 +20,8 @@ function fromHTML(html) {
   return element.firstChild
 }
 
+const dragIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="size-6"><path d="M8.25 6a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm10.5 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM8.25 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm10.5 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM8.25 18a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm10.5 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg>`;
+
 const toDataURI = async function(inputData) {
   return new Promise(function (res, rej) {
     Object.assign(new FileReader(), {
@@ -126,6 +128,7 @@ const mod = {
   _ValueDocument: initDocument(),
   _ValueJournaledChanges: [],
   _LastKnownSummary: undefined,
+  _DraggingItem: undefined,
 
   // INTERFACE
 
@@ -183,6 +186,85 @@ const mod = {
     form.querySelector('.AppListItemUpdateField').focus();
   },
 
+  InterfaceDragStart (event) {
+    // Save an item that's currently being edited instead of dragging.
+    const editAlreadyOpen = document.getElementsByClassName('AppUpdate').length > 0
+    if (editAlreadyOpen) {
+      document.getElementsByClassName('AppUpdate')[0].requestSubmit();
+      return;
+    }
+
+    const handle = event.currentTarget;
+    const item = handle.closest('.AppListItem');
+    const list = document.querySelector('#AppList');
+    if (item === null || item.parentElement !== list) {
+      return;
+    }
+
+    // `touch-action: none` on the handle keeps touch devices from scrolling
+    // while dragging.
+    event.preventDefault();
+
+    const grabOffsetY = event.clientY - item.getBoundingClientRect().top;
+    item.classList.add('AppListItemDragging');
+    mod._DraggingItem = item;
+
+    // Translation currently applied to the item through `style.transform`.
+    let translateY = 0;
+
+    const onMove = function (moveEvent) {
+      const desiredTop = moveEvent.clientY - grabOffsetY;
+      const itemCenter = desiredTop + item.offsetHeight / 2;
+
+      // Reorder when the item's center crosses a neighbour's midpoint. A loop
+      // because one fast movement can cross several midpoints at once (browsers
+      // coalesce `pointermove` events).
+      let swapped = true;
+      while (swapped) {
+        swapped = false;
+        const next = item.nextElementSibling;
+        if (next && itemCenter > next.getBoundingClientRect().top + next.offsetHeight / 2) {
+          list.insertBefore(item, next.nextElementSibling);
+          swapped = true;
+          continue;
+        }
+        const previous = item.previousElementSibling;
+        if (previous && itemCenter < previous.getBoundingClientRect().top + previous.offsetHeight / 2) {
+          list.insertBefore(item, previous);
+          swapped = true;
+        }
+      }
+
+      // Keep the item under the pointer, accounting for the reorder above.
+      translateY = desiredTop - (item.getBoundingClientRect().top - translateY);
+      item.style.transform = `translateY(${ translateY }px)`;
+    };
+
+    const onEnd = function () {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onEnd);
+      window.removeEventListener('pointercancel', onEnd);
+
+      item.classList.remove('AppListItemDragging');
+      item.style.transform = '';
+      mod._DraggingItem = undefined;
+
+      // Describe the drop position relative to the neighbours instead of by
+      // index, so that items added or removed by peers in the meantime don't
+      // shift it.
+      const beforeGuid = item.nextElementSibling !== null ? item.nextElementSibling.id : null;
+      const afterGuid = item.previousElementSibling !== null ? item.previousElementSibling.id : null;
+      mod.ControlMoveByGuid(item.id, beforeGuid, afterGuid);
+    };
+
+    // Listeners on `window` instead of the handle and pointer capture: moving
+    // the item in the DOM with `insertBefore` makes browsers drop the capture,
+    // which would silently stop the drag after the first reorder.
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
+  },
+
   // CONTROL
 
   ControlCreate (inputData) {
@@ -222,6 +304,49 @@ const mod = {
   ControlUpdate (index, text) {
     mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
       doc.items[index].text = text;
+    }));
+  },
+
+  ControlMoveByGuid (guid, beforeGuid, afterGuid) {
+    const oldOrder = mod._ValueDocument.items.map(function (item) {
+      return item.guid;
+    });
+
+    const fromIndex = oldOrder.indexOf(guid);
+    if (fromIndex === -1) {
+      // The item was deleted by a peer in the meantime.
+      return mod.ControlRefresh(fromIndex);
+    }
+
+    let toIndex;
+    if (beforeGuid !== null) {
+      toIndex = oldOrder.indexOf(beforeGuid);
+    } else if (afterGuid !== null) {
+      toIndex = oldOrder.indexOf(afterGuid) + 1;
+    } else {
+      toIndex = oldOrder.length;
+    }
+    if (toIndex === -1) {
+      // The neighbour we dropped next to was deleted by a peer.
+      toIndex = oldOrder.length;
+    }
+
+    const newOrder = oldOrder.slice();
+    newOrder.splice(fromIndex, 1);
+    // Compensate for the removal so that the item really lands next to the
+    // neighbour it was dropped next to.
+    const insertIndex = Math.max(0, Math.min(toIndex > fromIndex ? toIndex - 1 : toIndex, newOrder.length));
+    newOrder.splice(insertIndex, 0, guid);
+
+    if (newOrder.join('\n') === oldOrder.join('\n')) {
+      // Dropped at the same position. Still refresh in case the document
+      // changed while the item was being dragged.
+      return mod.ControlRefresh(fromIndex);
+    }
+
+    mod._StoreChange(Automerge.change(mod._ValueDocument, function (doc) {
+      const [item] = doc.items.splice(fromIndex, 1);
+      doc.items.splice(insertIndex, 0, item);
     }));
   },
 
@@ -433,9 +558,10 @@ const mod = {
   // REACT
 
   async ReactDocument (doc) {
-    // Don't update the interface when it's currently being edited
+    // Don't update the interface when it's currently being edited or when an
+    // item is being dragged.
     const editAlreadyOpen = document.getElementsByClassName('AppUpdate').length > 0
-    if (editAlreadyOpen) {
+    if (editAlreadyOpen || mod._DraggingItem !== undefined) {
       return;
     }
 
@@ -448,6 +574,7 @@ const mod = {
         'li', {id: item.guid, class: 'AppListItem' + (item.done? ' AppListItemDone' : '')},
         h('input', checkboxAttrs),
         h('span', {class: 'AppListItemName', onclick: `AppBehaviour.InterfaceEdit(${ index });`}, item.text),
+        h('span', {class: 'AppListItemDrag', onpointerdown: 'AppBehaviour.InterfaceDragStart(event);', 'aria-label': 'Drag to reorder'}, fromHTML(dragIconSvg)),
       );
       list.appendChild(element);
     })
