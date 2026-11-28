@@ -235,8 +235,26 @@ const mod = {
     // Translation currently applied to the item through `style.transform`.
     let translateY = 0;
 
-    const onMove = function (moveEvent) {
-      const desiredTop = moveEvent.clientY - grabOffsetY;
+    // Auto-scroll when the pointer approaches the top or bottom of the
+    // viewport: the browser's native drag-scrolling is disabled by
+    // `event.preventDefault()` and `touch-action: none`, so the app has to
+    // scroll itself for long lists to be reorderable.
+    const scrollEdgeSize = 48;
+    const scrollMaxSpeed = 14;
+
+    const scrollSpeedAt = function (clientY) {
+      if (clientY < scrollEdgeSize) {
+        return -scrollMaxSpeed * (1 - clientY / scrollEdgeSize);
+      }
+      const edgeDistance = window.innerHeight - clientY;
+      if (edgeDistance < scrollEdgeSize) {
+        return scrollMaxSpeed * (1 - edgeDistance / scrollEdgeSize);
+      }
+      return 0;
+    };
+
+    const updateDrag = function (clientY) {
+      const desiredTop = clientY - grabOffsetY;
       const itemCenter = desiredTop + item.offsetHeight / 2;
 
       // Reorder when the item's center crosses a neighbour's midpoint. A loop
@@ -258,12 +276,31 @@ const mod = {
         }
       }
 
-      // Keep the item under the pointer, accounting for the reorder above.
+      // Keep the item under the pointer, accounting for the reorder above and
+      // for any scrolling done by the auto-scroll loop.
       translateY = desiredTop - (item.getBoundingClientRect().top - translateY);
       item.style.transform = `translateY(${ translateY }px)`;
     };
 
+    let lastClientY = event.clientY;
+    let scrollFrame = window.requestAnimationFrame(function autoScroll () {
+      const speed = scrollSpeedAt(lastClientY);
+      if (speed !== 0) {
+        window.scrollBy(0, speed);
+        // Reposition the item after scrolling: it lives in the scrolled
+        // content, so its viewport position moved with the page.
+        updateDrag(lastClientY);
+      }
+      scrollFrame = window.requestAnimationFrame(autoScroll);
+    });
+
+    const onMove = function (moveEvent) {
+      lastClientY = moveEvent.clientY;
+      updateDrag(moveEvent.clientY);
+    };
+
     const onEnd = function () {
+      window.cancelAnimationFrame(scrollFrame);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onEnd);
       window.removeEventListener('pointercancel', onEnd);
